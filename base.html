@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gym Member Management{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .flash-message {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+        .flash-success {
+            background-color: #d1fae5; /* Green light */
+            color: #065f46; /* Green dark */
+        }
+        .flash-danger {
+            background-color: #fee2e2; /* Red light */
+            color: #991b1b; /* Red dark */
+        }
+        .flash-info {
+            background-color: #dbeafe; /* Blue light */
+            color: #1e40af; /* Blue dark */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <header class="bg-gradient-to-r from-blue-600 to-purple-700 text-white shadow-lg py-4">
+        <div class="container flex flex-col md:flex-row justify-between items-center">
+            <a href="{{ url_for('dashboard') }}" class="text-3xl font-bold mb-4 md:mb-0">
+                GymLink <span class="text-blue-200 text-base">Member Manager</span>
+            </a>
+            <nav>
+                <ul class="flex flex-wrap justify-center space-x-4 md:space-x-8 text-lg font-medium">
+                    <li><a href="{{ url_for('dashboard') }}" class="hover:text-blue-200 transition duration-300 ease-in-out">Dashboard</a></li>
+                    <li><a href="{{ url_for('members_page') }}" class="hover:text-blue-200 transition duration-300 ease-in-out">Members</a></li>
+                    <li><a href="{{ url_for('add_member_page') }}" class="hover:text-blue-200 transition duration-300 ease-in-out">Add Member</a></li>
+                    <li><a href="{{ url_for('expired_page') }}" class="hover:text-blue-200 transition duration-300 ease-in-out">Expired</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container py-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-6">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6 mt-auto">
+        <div class="container text-center text-sm">
+            &copy; {{ datetime.now().year }} GymLink. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
